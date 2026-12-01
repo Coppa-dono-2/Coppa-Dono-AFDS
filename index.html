@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AFDS Coppa Dono</title>
+    <meta name="theme-color" content="#d3001e">
+    <link rel="manifest" href="manifest.json">
     
     <!-- Favicon con emoji 🩸 -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🩸</text></svg>">
@@ -983,6 +985,13 @@
         
         // Associa la funzione al click del pulsante Scarica
         ui.btnScarica.addEventListener("click", scaricaExcel);
+
+        // Registrazione Service Worker per PWA
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js");
+            });
+        }
 
     </script>
 </body>
